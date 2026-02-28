@@ -1,12 +1,14 @@
 import { Component, inject, OnInit, HostListener } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { NavigationService } from '../../../core/services/navigation-service';
 import { NavItem } from '../../../types/navItem';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
+import { ButtonComponent } from '../../../components/button/button.component';
 
 @Component({
 	selector: 'app-nav',
-	imports: [],
+	imports: [CommonModule, ButtonComponent],
 	templateUrl: './nav.component.html',
 })
 export class NavComponent implements OnInit {
@@ -20,10 +22,10 @@ export class NavComponent implements OnInit {
 	onResize() {
 		this.isDesktop = window.innerWidth >= 768;
 
-    if (this.isDesktop) {
-      	this.isMenuOpen = false;
-    }
-  }
+		if (this.isDesktop) {
+		this.isMenuOpen = false;
+		}
+  	}
 
 	ngOnInit(): void {
 		this.getNavigation();
@@ -54,14 +56,13 @@ export class NavComponent implements OnInit {
 		this.isMenuOpen = false;
 
 		setTimeout(() => {
-			const el = document.getElementById(sectionId);
+		const el = document.getElementById(sectionId);
 
-			console.log('Element found:', el);
-			if (el) {
-				el.scrollIntoView({ behavior: 'smooth' });
-			} else {
-				console.warn('No element with id', sectionId);
-			}
+		if (el) {
+			el.scrollIntoView({ behavior: 'smooth' });
+		} else {
+			console.warn('No element with id', sectionId);
+		}
 		}, 100);
-  	}
+	}
 }

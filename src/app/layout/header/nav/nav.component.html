@@ -1,17 +1,28 @@
 <nav class="relative flex items-center justify-between">
     <a href="/" class="font-semibold text-3xl text-black z-10 font-raleway">{{ logoText }}</a>
 
-    <ul class="hidden md:flex md:flex-row md:space-x-6 md:items-center md:ml-auto">
-        @for (item of navigation; track item.route) {
-            <li>
-                <a
-                    href="{{ item.route }}"
-                    class="text-black font-sans text-lg hover:text-orange-500 transition-colors duration-300"
-                    (click)="scrollToSection(item.route.replace('#',''), $event)"
-                >
-                    {{ item.label }}
-                </a>
-            </li>
+    <ul class="hidden md:flex md:flex-row md:space-x-10 md:items-center md:ml-auto">
+        @for (item of navigation; let i = $index; track item.route) {
+            @if (i < navigation.length - 1) {
+                <li>
+                    <a
+                        href="{{ item.route }}"
+                        class="text-black font-sans text-lg hover:text-orange-500 transition-colors duration-300"
+                        (click)="scrollToSection(item.route, $event)"
+                    >
+                        {{ item.label }}
+                    </a>
+                </li>
+            }
+            @if (i === navigation.length - 1) {
+                <li>
+                    <app-button
+                        [text]="item.label"
+                        [link]="item.route"
+                        (click)="scrollToSection(item.route, $event)"
+                    />
+                </li>
+            }
         } @empty {
             <li>No link items</li>
         }
