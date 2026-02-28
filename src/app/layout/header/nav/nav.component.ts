@@ -19,11 +19,11 @@ export class NavComponent implements OnInit {
 	@HostListener('window:resize')
 	onResize() {
 		this.isDesktop = window.innerWidth >= 768;
-		
-		if (this.isDesktop) {
-		this.isMenuOpen = false;
-		}
-	}
+
+    if (this.isDesktop) {
+      	this.isMenuOpen = false;
+    }
+  }
 
 	ngOnInit(): void {
 		this.getNavigation();
@@ -32,21 +32,36 @@ export class NavComponent implements OnInit {
 
 	getNavigation(): void {
 		this.navigationService
-			.getNavigation()
-			.pipe(
-				catchError((error) => {
-				console.warn('Failed to load navigation JSON:', error);
-				this.navigation = [];
-				return of([]);
-				}
-			),
+		.getNavigation()
+		.pipe(
+			catchError((error) => {
+			console.warn('Failed to load navigation JSON:', error);
+			this.navigation = [];
+			return of([]);
+			}),
 		)
 		.subscribe((data) => {
-				this.navigation = data;
+			this.navigation = data;
 		});
 	}
 
 	toggleMenu() {
 		this.isMenuOpen = !this.isMenuOpen;
 	}
+
+	scrollToSection(sectionId: string, event: Event) {
+		event.preventDefault();
+		this.isMenuOpen = false;
+
+		setTimeout(() => {
+			const el = document.getElementById(sectionId);
+
+			console.log('Element found:', el);
+			if (el) {
+				el.scrollIntoView({ behavior: 'smooth' });
+			} else {
+				console.warn('No element with id', sectionId);
+			}
+		}, 100);
+  	}
 }

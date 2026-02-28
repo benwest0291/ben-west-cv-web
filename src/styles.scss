@@ -1,3 +1,7 @@
+// Ensure sections scrolled to by anchor links are visible below fixed header
+section[id] {
+  scroll-margin-top: 80px; // Adjust if your header is taller/shorter
+}
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap');
 

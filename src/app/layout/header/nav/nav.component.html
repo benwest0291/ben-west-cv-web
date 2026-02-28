@@ -5,10 +5,11 @@
         @for (item of navigation; track item.route) {
             <li>
                 <a
-                [href]="item.route"
-                class="text-black font-sans text-lg hover:text-orange-500 transition-colors duration-300"
+                    href="{{ item.route }}"
+                    class="text-black font-sans text-lg hover:text-orange-500 transition-colors duration-300"
+                    (click)="scrollToSection(item.route.replace('#',''), $event)"
                 >
-                {{ item.label }}
+                    {{ item.label }}
                 </a>
             </li>
         } @empty {
@@ -48,9 +49,9 @@
             @for (item of navigation; track item.route) {
                 <li>
                     <a
-                        [href]="item.route"
+                        href="{{ item.route }}"
                         class="text-black font-sans text-2xl hover:text-orange-500 transition-colors duration-300"
-                        (click)="isMenuOpen = false"
+                        (click)="scrollToSection(item.route.replace('#',''), $event)"
                     >
                         {{ item.label }}
                     </a>
