@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-teal: #68C5B4;
+  --color-black: #262626;
+  --color-white: #FFFFFF;
+  --color-gray-white: #FAFAFA;
+  --color-orange: #FF6B61;
+  --color-light-gray: #4B5563;
+
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-raleway: "Raleway", ui-sans-serif, sans-serif;
+}

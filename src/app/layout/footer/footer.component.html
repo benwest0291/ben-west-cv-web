@@ -1,0 +1,33 @@
+<footer id="footer">
+    <div class="bg-black py-18">
+        <div class="container mx-auto px-4">
+            <div class="font-raleway text-white text-3xl mb-8 font-semibold">{{ logoText }}</div>
+
+            <ul class="flex-col gap-3">
+                <app-list-item
+                    [iconName]="'fa-envelope'"
+                    [text]="email"
+                    [href]="'mailto:' + email"
+                />
+
+                <app-list-item
+                    [iconName]="'fa-phone'"
+                    [text]="phoneNumber"
+                    [href]="'tel:' + phoneNumber"
+                />
+
+                <app-list-item
+                    [iconName]="'fa-brands fa-linkedin-in'"
+                    [text]="'LinkedIn'"
+                    [href]="linkedIn"
+                    target="_blank"
+                />
+            </ul>
+        </div>
+    </div>
+   
+    <div class="bg-white">
+        <p class="py-2 font-raleway text-center text-black">{{ baseText }}</p>
+    </div>
+</footer>
+   

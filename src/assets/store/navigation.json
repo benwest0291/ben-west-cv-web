@@ -1,0 +1,6 @@
+[
+  { "label": "What I Do", "route": "/about" },
+  { "label": "Skills", "route": "/skills" },
+  { "label": "FAQ", "route": "/faq" },
+  { "label": "Get In Touch", "route": "/contact" }
+]

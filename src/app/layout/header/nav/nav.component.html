@@ -1,0 +1,63 @@
+<nav class="relative flex items-center justify-between">
+    <a href="/" class="font-semibold text-3xl text-black z-10 font-raleway">{{ logoText }}</a>
+
+    <ul class="hidden md:flex md:flex-row md:space-x-6 md:items-center md:ml-auto">
+        @for (item of navigation; track item.route) {
+            <li>
+                <a
+                [href]="item.route"
+                class="text-black font-sans text-lg hover:text-orange-500 transition-colors duration-300"
+                >
+                {{ item.label }}
+                </a>
+            </li>
+        } @empty {
+            <li>No link items</li>
+        }
+    </ul>
+
+    <button
+        class="md:hidden flex flex-col gap-1.5 p-2 z-50 relative"
+        (click)="toggleMenu()"
+        aria-label="Toggle menu"
+    >
+        <span 
+            class="block w-6 h-0.5 bg-black transition-all duration-300"
+            [class.rotate-45]="isMenuOpen" 
+            [class.translate-y-2]="isMenuOpen">
+        </span>
+
+        <span 
+            class="block w-6 h-0.5 bg-black transition-all duration-300"
+            [class.opacity-0]="isMenuOpen">
+        </span>
+
+        <span 
+            class="block w-6 h-0.5 bg-black transition-all duration-300"
+            [class.-rotate-45]="isMenuOpen" 
+            [class.-translate-y-2]="isMenuOpen">
+        </span>
+    </button>
+
+    <div
+        class="fixed inset-0 bg-gray-white z-40 flex flex-col items-center justify-center transition-transform duration-300 md:hidden"
+        [class.translate-x-0]="isMenuOpen"
+        [class.translate-x-full]="!isMenuOpen"
+    >
+        <ul class="flex flex-col items-center space-y-8">
+            @for (item of navigation; track item.route) {
+                <li>
+                    <a
+                        [href]="item.route"
+                        class="text-black font-sans text-2xl hover:text-orange-500 transition-colors duration-300"
+                        (click)="isMenuOpen = false"
+                    >
+                        {{ item.label }}
+                    </a>
+                </li>
+            } @empty {
+                <li>No link items</li>
+            }
+        </ul>
+    </div>
+</nav>
