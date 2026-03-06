@@ -23,7 +23,6 @@ export class SkillsComponent implements OnInit {
 		this.skillsService.getSkills().subscribe({
 			next: (data: Skill[]) => {
 				this.skills = data;
-				console.log(this.skills);
 			},
 			error: (err) => {
 				console.warn('Failed to load skills JSON:', err);

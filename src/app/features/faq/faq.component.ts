@@ -23,7 +23,6 @@ export class FaqComponent implements OnInit {
 		next: (data: FAQ[]) => {
 			this.faqs = data;
 			this.heading = this.faqService.heading
-			console.log(this.faqs);
 		},
 		error: (err) => {
 			console.warn('Failed to load contact JSON:', err);
