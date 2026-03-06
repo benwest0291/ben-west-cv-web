@@ -1,4 +1,4 @@
 export interface About {
-  heading: string;
-  description: string;
+	heading: string;
+	description: string;
 }

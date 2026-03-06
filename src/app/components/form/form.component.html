@@ -1,1 +1,55 @@
-<p>form works!</p>
+<form class="flex flex-col gap-4 bg-gray-white px-6 py-8" (ngSubmit)="onSubmit()" [formGroup]="contactForm">
+    @if (submitted) {
+        <div class="bg-teal p-4 font-sans text-sm">
+            Thanks! Your message has been sent.
+        </div>
+    } @else {
+        <div class="flex flex-col gap-1">
+            <label class="font-sans text-sm font-semibold text-dark-gray" for="name">Name<span class="text-orange">*</span></label>
+            <input class="bg-white w-full border border-gray-300 rounded px-3 py-2 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-teal" type="text" id="name" name="name" formControlName="name">
+            @if (contactForm.get('name')?.touched && contactForm.get('name')?.hasError('required')) {
+                <span class="text-red-500 text-xs font-sans">Name is required.</span>
+            }
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label class="font-sans text-sm font-semibold text-dark-gray" for="email">Email<span class="text-orange">*</span></label>
+            <input class="bg-white w-full border border-gray-300 rounded px-3 py-2 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-teal" type="email" id="email" name="email" formControlName="email">
+            @if (contactForm.get('email')?.touched && contactForm.get('email')?.hasError('required')) {
+                <span class="text-red-500 text-xs font-sans">Email is required.</span>
+            } @else if (contactForm.get('email')?.touched && contactForm.get('email')?.hasError('email')) {
+                <span class="text-red-500 text-xs font-sans">Please enter a valid email.</span>
+            }
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label class="font-sans text-sm font-semibold text-dark-gray" for="subject">Subject<span class="text-orange">*</span></label>
+            <input class="bg-white w-full border border-gray-300 rounded px-3 py-2 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-teal" type="text" id="subject" name="subject" formControlName="subject">
+            @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.hasError('required')) {
+                <span class="text-red-500 text-xs font-sans">Subject is required.</span>
+            }
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label class="font-sans text-sm font-semibold text-dark-gray" for="message">Message<span class="text-orange">*</span></label>
+            <textarea class="bg-white w-full border border-gray-300 rounded px-3 py-2 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-teal min-h-[120px]" id="message" name="message" formControlName="message"></textarea>
+            @if (contactForm.get('message')?.touched && contactForm.get('message')?.hasError('required')) {
+                <span class="text-red-500 text-xs font-sans">Message is required.</span>
+            }
+        </div>
+
+        <p class="text-gray text-xs font-sans my-3">{{ recaptureText }}</p>
+
+        @if (errorMessage) {
+            <p class="text-red-500 text-sm font-sans">{{ errorMessage }}</p>
+        }
+
+        <button 
+            type="submit" 
+            [disabled]="submitting"
+            class="bg-teal text-black px-5 py-3 text-lg font-raleway font-semibold hover:bg-orange hover:text-white transition-colors duration-300 disabled:opacity-50"
+        >
+            {{ submitting ? 'Sending...' : 'Send Message' }}
+        </button>
+    }
+</form>

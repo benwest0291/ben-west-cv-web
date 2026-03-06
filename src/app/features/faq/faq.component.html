@@ -1,1 +1,16 @@
-<p>faq works!</p>
+<section id="faq" class="bg-teal py-12 lg:py-18">
+    <div class="container mx-auto px-4"> 
+        <app-heading 
+            [title]="heading" 
+        />
+
+        <div class="mt-12 mb-5">
+            @for (faq of faqs; track $index;) {
+                <app-bar 
+                    [question]="faq.question"
+                    [answer]="faq.answer"
+                />
+            }
+        </div>
+    </div>  
+</section>

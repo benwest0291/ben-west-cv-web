@@ -1,1 +1,25 @@
-<p>skills works!</p>
+<section id="skills" class="py-12 lg:py-18 bg-white">
+    <div class="container mx-auto px-4">
+        <app-heading 
+            [title]="heading" 
+        />
+
+        <div class="marquee mt-10">
+            <div class="marquee-track">
+                @for (skill of skills; track skill.name) {
+                    <div class="skill-item">
+                        <i [class]="skill.icon" class="text-7xl text-orange"></i>
+                        <span class="text-md text-gray font-semibold font-raleway mt-3">{{ skill.name }}</span>
+                    </div>
+                }
+                <!-- Duplicate for seamless continuous loop -->
+                @for (skill of skills; track skill.name) {
+                    <div class="skill-item">
+                        <i [class]="skill.icon" class="text-7xl text-orange"></i>
+                        <span class="text-md text-gray font-semibold font-raleway mt-3">{{ skill.name }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

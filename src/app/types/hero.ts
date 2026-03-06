@@ -1,5 +1,5 @@
 export interface Hero {
-  mainTitle: string;
-  titleHighlight: string;
-  description: string;
+    mainTitle: string;
+    titleHighlight: string;
+    description: string;
 }

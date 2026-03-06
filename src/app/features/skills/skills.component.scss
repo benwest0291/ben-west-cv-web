@@ -1,0 +1,32 @@
+.marquee {
+	width: 100%;
+	overflow: hidden;
+}
+
+.marquee-track {
+	display: flex;
+	width: max-content;
+	animation: scroll 30s linear infinite;
+}
+
+.skill-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 120px;
+	padding: 1rem;
+}
+
+@keyframes scroll {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+.marquee:hover .marquee-track {
+  	animation-play-state: paused;
+}

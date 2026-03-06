@@ -1,0 +1,19 @@
+[
+    { "name": "HTML", "icon": "fa-brands fa-html5" },
+    { "name": "CSS", "icon": "fa-brands fa-css3-alt" },
+    { "name": "Sass", "icon": "fa-brands fa-sass" },
+    { "name": "Bootstrap", "icon": "fa-brands fa-bootstrap" },
+    { "name": "Tailwind" , "icon": "fa-brands fa-tailwind-css" },
+    { "name": "JavaScript", "icon": "fa-brands fa-js" },
+    { "name": "TypeScript", "icon": "fa-brands fa-typescript" },
+    { "name": "Angular", "icon": "fa-brands fa-angular" },
+    { "name": "React", "icon": "fa-brands fa-react" },
+    { "name": "PHP", "icon": "fa-brands fa-php" },
+    { "name": "Laravel", "icon" : "fa-brands fa-laravel" },
+    { "name": "Git", "icon": "fa-brands fa-git-alt" },
+    { "name": "GitHub", "icon": "fa-brands fa-github" },
+    { "name": "Azure", "icon": "fa-brands fa-microsoft" },
+    { "name": "WordPress", "icon": "fa-brands fa-wordpress" },
+    { "name": "Statamic", "icon": "fa-solid fa-cubes" },
+    { "name": "Figma", "icon": "fa-brands fa-figma" }
+]

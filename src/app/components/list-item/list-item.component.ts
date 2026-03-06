@@ -12,4 +12,5 @@ export class ListItemComponent {
     @Input() text: string = '';
     @Input() href: string = '';
     @Input() target: string = '';
+    @Input() textColor: string = 'text-white';
 }

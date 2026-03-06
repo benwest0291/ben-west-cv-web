@@ -3,6 +3,6 @@
         <app-icon 
             [name]="iconName"
         />
-        <span class="ml-3 text-white font-sans">{{ text }}</span>
+        <span [class]="'ml-3 font-sans ' + textColor">{{ text }}</span>
     </a>
 </li>

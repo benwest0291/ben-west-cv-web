@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { About } from '../../types/about';
@@ -7,9 +7,8 @@ import { About } from '../../types/about';
   providedIn: 'root',
 })
 export class AboutService {
+    private http = inject(HttpClient);
     private aboutUrl = 'assets/store/about.json';
-
-    constructor(private http: HttpClient) {}
 
     getAboutData(): Observable<About> {
         return this.http.get<About>(this.aboutUrl);

@@ -4,12 +4,14 @@ import { Observable } from 'rxjs';
 import { NavItem } from '../../types/navItem';
 
 
-@Injectable({ providedIn: 'root' })
+@Injectable({ 
+	providedIn: 'root' 
+})
 export class NavigationService {
-    private navUrl = '/assets/store/navigation.json';
-    private http = inject(HttpClient);
+	private http = inject(HttpClient);
+	private navUrl = '/assets/store/navigation.json';
 
-    getNavigation(): Observable<NavItem[]> {
-      return this.http.get<NavItem[]>(this.navUrl);
-    }
+	getNavigation(): Observable<NavItem[]> {
+		return this.http.get<NavItem[]>(this.navUrl);
+	}
 }

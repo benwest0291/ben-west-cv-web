@@ -1,0 +1,29 @@
+<div class="bg-white p-4 mb-3" (click)="onToggle()">
+    <div class="flex justify-between">
+        <div class="text-light-gray">
+            {{ question }}
+        </div>
+
+        <div class="relative w-6 h-6 flex items-center justify-center cursor-pointer">
+            <span 
+                class="absolute block w-5 h-0.5 bg-orange transition-transform duration-300 ease-in-out"
+                [class.rotate-45]="openDrawer"
+                [class.rotate-0]="!openDrawer"
+            ></span>
+            <span 
+                class="absolute block w-5 h-0.5 bg-orange transition-transform duration-300 ease-in-out"
+                [class.-rotate-45]="openDrawer"
+                [class.rotate-0]="!openDrawer"
+            ></span>
+        </div>
+    </div>
+    
+
+    @if(openDrawer) {
+        <div class="mt-8 text-light-gray">
+            {{ answer }}
+        </div>  
+    }
+</div>
+
+

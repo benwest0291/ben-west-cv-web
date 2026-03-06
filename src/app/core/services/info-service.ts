@@ -1,17 +1,16 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { InfoData } from '../../types/info';
 
 @Injectable({
-	providedIn: 'root',
+  providedIn: 'root',
 })
 export class InfoService {
-	private infoUrl = 'assets/store/info.json';
+    private http = inject(HttpClient);
+    private infoUrl = 'assets/store/info.json';
 
-	constructor(private http: HttpClient) {}
-
-	getInfo(): Observable<InfoData> {
-		return this.http.get<InfoData>(this.infoUrl);
-	}
+    getInfo(): Observable<InfoData> {
+      return this.http.get<InfoData>(this.infoUrl);
+    }
 }
