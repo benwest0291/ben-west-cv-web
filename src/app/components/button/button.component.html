@@ -2,9 +2,14 @@
 	<a 
 	title="{{ text }}"
 	href="{{ link }}" 
+	target="{{ target }}"
 	type="{{ type }}"
 	[attr.aria-label]="text"
-	class="bg-teal text-black px-5 py-3 text-lg font-raleway font-semibold hover:bg-orange hover:text-white transition-colors duration-300"
+	[ngClass]="{
+		'bg-teal text-black hover:bg-orange hover:text-white': color === 'teal',
+		'bg-orange text-white hover:bg-teal hover:text-black': color === 'orange'
+	}"
+	class="px-5 py-3 text-lg font-raleway font-semibold transition-colors duration-300"
 	>
 		{{ text }}
 	</a>

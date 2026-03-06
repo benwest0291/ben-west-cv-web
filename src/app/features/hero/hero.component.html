@@ -9,10 +9,19 @@
 
                 <p class="text-lg my-4 lg:my-8 font-sans text-light-gray">{{ description }}</p>
 
-                <app-button 
-                    [text]="'Lets Talk'"
-                    [link]="'#contact'"
-                />
+                <div class="flex gap-4">
+                    <app-button 
+                        [text]="'Lets Talk'"
+                        [link]="'#contact'"
+                    />
+
+                     <app-button 
+                        [text]="'Download CV'"
+                        [link]="'/BenWestCV2026.pdf'"
+                        [color]="'orange'"
+                        [target]="'_blank'"
+                    />  
+                </div>
             </div>
 
             <div class="flex justify-center">
