@@ -27,6 +27,7 @@
 	}
 }
 
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee.paused .marquee-track {
   	animation-play-state: paused;
 }

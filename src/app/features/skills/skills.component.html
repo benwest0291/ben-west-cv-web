@@ -4,7 +4,13 @@
             [title]="heading" 
         />
 
-        <div class="marquee mt-10">
+        <div class="marquee mt-10"
+            (touchstart)="isPaused = true"
+            (touchend)="isPaused = false"
+            (mousedown)="isPaused = true"
+            (mouseup)="isPaused = false"
+            (mouseleave)="isPaused = false"
+            [class.paused]="isPaused">
             <div class="marquee-track">
                 @for (skill of skills; track skill.name) {
                     <div class="skill-item">

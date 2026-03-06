@@ -14,6 +14,7 @@ export class SkillsComponent implements OnInit {
 	private skillsService = inject(SkillsService);
     protected heading = 'Tech Skills';
     protected skills: Skill[] = [];
+    protected isPaused = false;
 
     ngOnInit(): void {
         this.getSkills();
