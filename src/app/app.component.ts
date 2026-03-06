@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { HeroComponent } from './features/hero/hero.component';
@@ -12,4 +12,15 @@ import { SkillsComponent } from './features/skills/skills.component';
 	imports: [HeaderComponent, FooterComponent, HeroComponent, AboutComponent, SkillsComponent, FaqComponent, ContactComponent],
 	templateUrl: './app.component.html'
 })
-export class AppComponent {}
+export class AppComponent {
+	showScrollTop = signal(false);
+
+	@HostListener('window:scroll')
+	onScroll(): void {
+		this.showScrollTop.set(window.scrollY > 350);
+	}
+
+	scrollToTop(): void {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+}
