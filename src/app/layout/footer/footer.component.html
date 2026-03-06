@@ -1,9 +1,9 @@
-<footer id="footer">
+<footer id="footer" aria-label="Site footer">
     <div class="bg-black py-18">
         <div class="container mx-auto px-4">
             <div class="font-raleway text-white text-3xl mb-8 font-semibold">{{ logoText }}</div>
 
-            <ul class="flex-col gap-3">
+            <ul class="flex-col gap-3" aria-label="Contact information">
                 <app-list-item
                     [iconName]="'fa-envelope'"
                     [text]="email"

@@ -1,4 +1,4 @@
-<section id="contact" class="py-12 lg:py-18 bg-white">
+<section id="contact" class="py-12 lg:py-18 bg-white" aria-label="Contact">
     <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-4">
             <div>
@@ -8,7 +8,7 @@
 
                 <p class="text-lg lg:my-12 my-8 font-sans text-light-gray w-full lg:w-3/4">{{ info }}</p>
 
-                <ul class="flex-col gap-3">
+                <ul class="flex-col gap-3" aria-label="Contact details">
                     <app-list-item
                         [iconName]="'fa-envelope'"
                         [text]="email"

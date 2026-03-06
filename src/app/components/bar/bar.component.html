@@ -1,10 +1,10 @@
-<div class="bg-white p-4 mb-3" (click)="onToggle()">
+<div class="bg-white p-4 mb-3 cursor-pointer" (click)="onToggle()" [attr.aria-expanded]="openDrawer" [attr.aria-label]="question">
     <div class="flex justify-between">
-        <div class="text-light-gray">
+        <div class="text-grey font-semibold font-relway">
             {{ question }}
         </div>
 
-        <div class="relative w-6 h-6 flex items-center justify-center cursor-pointer">
+        <div class="relative w-6 h-6 flex items-center justify-center cursor-pointer" aria-hidden="true">
             <span 
                 class="absolute block w-5 h-0.5 bg-orange transition-transform duration-300 ease-in-out"
                 [class.rotate-45]="openDrawer"
@@ -20,7 +20,7 @@
     
 
     @if(openDrawer) {
-        <div class="mt-8 text-light-gray">
+        <div class="mt-6 text-light-gray">
             {{ answer }}
         </div>  
     }
