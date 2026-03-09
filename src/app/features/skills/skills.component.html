@@ -4,28 +4,24 @@
             [title]="heading" 
         />
 
-        <div class="marquee mt-10"
-            (touchstart)="isPaused = true"
-            (touchend)="isPaused = false"
-            (mousedown)="isPaused = true"
-            (mouseup)="isPaused = false"
-            (mouseleave)="isPaused = false"
-            [class.paused]="isPaused">
-            <div class="marquee-track">
-                @for (skill of skills; track skill.name) {
-                    <div class="skill-item">
-                        <i [class]="skill.icon" class="text-7xl text-orange"></i>
-                        <span class="text-md text-gray font-semibold font-raleway mt-3">{{ skill.name }}</span>
-                    </div>
-                }
-                <!-- Duplicate for seamless continuous loop -->
-                @for (skill of skills; track skill.name) {
-                    <div class="skill-item">
-                        <i [class]="skill.icon" class="text-7xl text-orange"></i>
-                        <span class="text-md text-gray font-semibold font-raleway mt-3">{{ skill.name }}</span>
-                    </div>
-                }
+        @if (skills.length) {
+            <div class="marquee mt-10">
+                <div class="marquee-track">
+                    @for (skill of skills; track skill.name) {
+                        <div class="skill-item">
+                            <i [class]="skill.icon" class="text-7xl text-orange"></i>
+                            <span class="text-md text-gray font-semibold font-raleway mt-3">{{ skill.name }}</span>
+                        </div>
+                    }
+                    <!-- Duplicate for seamless continuous loop -->
+                    @for (skill of skills; track skill.name) {
+                        <div class="skill-item">
+                            <i [class]="skill.icon" class="text-7xl text-orange"></i>
+                            <span class="text-md text-gray font-semibold font-raleway mt-3">{{ skill.name }}</span>
+                        </div>
+                    }
+                </div>
             </div>
-        </div>
+        }
     </div>
 </section>

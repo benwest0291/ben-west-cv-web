@@ -1,12 +1,17 @@
 .marquee {
 	width: 100%;
 	overflow: hidden;
+	-webkit-overflow-scrolling: auto;
+	touch-action: pan-y;
 }
 
 .marquee-track {
 	display: flex;
 	width: max-content;
 	animation: scroll 30s linear infinite;
+	will-change: transform;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
 }
 
 .skill-item {
@@ -20,14 +25,15 @@
 
 @keyframes scroll {
 	0% {
-		transform: translateX(0);
+		transform: translate3d(0, 0, 0);
 	}
 	100% {
-		transform: translateX(-50%);
+		transform: translate3d(-50%, 0, 0);
 	}
 }
 
-.marquee:hover .marquee-track,
-.marquee.paused .marquee-track {
-  	animation-play-state: paused;
+@media (hover: hover) {
+	.marquee:hover .marquee-track {
+		animation-play-state: paused;
+	}
 }
