@@ -39,13 +39,9 @@ export class FormComponent {
             this.submitted = true;
             this.contactForm.reset();
         },
-        error: (err) => {
+        error: () => {
             this.submitting = false;
-            const serverMessage = err?.error?.error || err?.error?.errors?.map((e: { message: string }) => e.message).join(', ');
-            this.errorMessage = serverMessage
-                ? `Form submission failed: ${serverMessage}`
-                : 'Something went wrong. Please try again.';
-            console.error('Formspree error:', err);
+            this.errorMessage = 'Something went wrong. Please try again.';
         },
         });
     }
