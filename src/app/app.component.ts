@@ -6,13 +6,17 @@ import { AboutComponent } from './features/about/about.component';
 import { FaqComponent } from './features/faq/faq.component';
 import { ContactComponent } from './features/contact/contact.component';
 import { SkillsComponent } from './features/skills/skills.component';
+import { ComingSoonComponent } from './features/coming-soon/coming-soon.component';
 
 @Component({
 	selector: 'app-root',
-	imports: [HeaderComponent, FooterComponent, HeroComponent, AboutComponent, SkillsComponent, FaqComponent, ContactComponent],
+	imports: [HeaderComponent, FooterComponent, HeroComponent, AboutComponent, SkillsComponent, FaqComponent, ContactComponent, ComingSoonComponent],
 	templateUrl: './app.component.html'
 })
 export class AppComponent {
+	// Set to false to bring back the full site
+	protected readonly comingSoon: boolean = true;
+
 	showScrollTop = signal(false);
 
 	@HostListener('window:scroll')
